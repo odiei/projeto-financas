@@ -1,0 +1,37 @@
+{
+  "name": "projeto-financas",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsup src --out-dir build",
+    "start": "node dist/server.js",
+    "lint": "eslint src --ext .ts",
+    "knex": "ts-node --esm ./node_modules/.bin/knex --knexfile knexfile.ts",
+    "migrate:make": "yarn knex migrate:make",
+    "migrate:latest": "yarn knex migrate:latest",
+    "migrate:rollback": "yarn knex migrate:rollback",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "@types/node": "^25.0.0",
+    "@types/supertest": "^6.0.3",
+    "dotenv": "^17.2.3",
+    "eslint": "^9.39.1",
+    "fastify": "^5.6.2",
+    "knex": "^3.1.0",
+    "sqlite3": "^5.1.7",
+    "supertest": "^7.1.4",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.15",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0"
+  }
+}
